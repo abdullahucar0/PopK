@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HD‑MTX PopPK: Veriden Modele — İnteraktif Eğitim</title>
+<style>
+  :root{
+    --navy:#123a5a; --blue:#1f6fa8; --cyan:#5ec6d7; --teal:#15847b;
+    --orange:#f2a93b; --red:#c95c5c; --ink:#18313f; --muted:#5b7280;
+    --paper:#f6f9fb; --card:#ffffff; --line:#d9e5eb; --green:#2f8f5b;
+    --shadow:0 10px 28px rgba(20,60,85,.10); --radius:18px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:linear-gradient(180deg,#edf5f8 0,#f8fbfc 340px,#f6f9fb 100%);color:var(--ink);font-family:Inter,Segoe UI,Arial,sans-serif;line-height:1.55}
+  button,select,input{font:inherit}
+  .hero{position:relative;overflow:hidden;background:linear-gradient(125deg,#103a59,#1c6b8d 62%,#18877e);color:#fff;padding:52px 22px 58px}
+  .hero:before,.hero:after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.08)}
+  .hero:before{width:420px;height:420px;right:-130px;top:-220px}.hero:after{width:260px;height:260px;left:-120px;bottom:-170px}
+  .hero-inner{max-width:1180px;margin:auto;display:grid;grid-template-columns:1.35fr .65fr;gap:32px;align-items:center;position:relative;z-index:1}
+  .eyebrow{display:inline-flex;gap:8px;align-items:center;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:7px 12px;font-size:.86rem;font-weight:700;letter-spacing:.02em}
+  h1{font-size:clamp(2rem,5vw,4.15rem);line-height:1.02;margin:0 0 16px;letter-spacing:-.04em}
+  .hero p{font-size:1.08rem;max-width:760px;color:#e6f5fa;margin:0}
+  .hero-note{margin-top:22px;display:flex;gap:10px;flex-wrap:wrap}
+  .pill{border-radius:999px;padding:7px 12px;background:#fff;color:var(--navy);font-weight:750;font-size:.86rem}
+  .hero-visual{min-height:260px;display:flex;align-items:center;justify-content:center}
+  .orb{width:260px;height:260px;border-radius:50%;border:1px solid rgba(255,255,255,.34);position:relative;display:grid;place-items:center;background:radial-gradient(circle at 40% 35%,rgba(255,255,255,.25),rgba(255,255,255,.05) 55%,rgba(0,0,0,.08));box-shadow:inset 0 0 70px rgba(255,255,255,.08)}
+  .orb .center{width:112px;height:112px;border-radius:50%;background:#fff;color:var(--navy);display:grid;place-items:center;text-align:center;font-weight:900;box-shadow:0 10px 28px rgba(0,0,0,.2)}
+  .sat{position:absolute;width:64px;height:64px;border-radius:18px;background:rgba(255,255,255,.94);color:var(--navy);display:grid;place-items:center;font-size:1.55rem;box-shadow:0 8px 18px rgba(0,0,0,.18)}
+  .sat.s1{top:4px;left:98px}.sat.s2{right:4px;top:98px}.sat.s3{bottom:4px;left:98px}.sat.s4{left:4px;top:98px}
+  .nav-wrap{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.93);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .step-nav{max-width:1180px;margin:auto;display:flex;gap:7px;padding:10px 16px;overflow:auto;scrollbar-width:thin}
+  .step-nav a{white-space:nowrap;text-decoration:none;color:var(--navy);border:1px solid var(--line);border-radius:999px;padding:8px 12px;font-weight:700;font-size:.88rem;background:#fff}
+  .step-nav a:hover{background:#eaf4f7;border-color:#9fc9d5}
+  main{max-width:1180px;margin:auto;padding:28px 18px 70px}
+  section{scroll-margin-top:78px;margin:22px 0 32px}
+  .section-head{display:flex;gap:14px;align-items:flex-start;margin-bottom:16px}
+  .num{flex:0 0 42px;height:42px;border-radius:13px;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:1.2rem;font-weight:900;box-shadow:var(--shadow)}
+  h2{font-size:clamp(1.45rem,2.6vw,2.25rem);line-height:1.15;margin:0 0 5px;letter-spacing:-.025em;color:var(--navy)}
+  h3{color:var(--navy);margin:0 0 10px;font-size:1.12rem}
+  .lead{margin:0;color:var(--muted);max-width:850px}
+  .grid{display:grid;gap:16px}.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}.grid.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+  .soft{background:linear-gradient(145deg,#fff,#f2f8fa)}
+  .accent{border-top:4px solid var(--cyan)}
+  .warning{border-left:5px solid var(--orange);background:#fffaf0}
+  .success{border-left:5px solid var(--green);background:#f2fbf6}
+  .danger{border-left:5px solid var(--red);background:#fff6f6}
+  .icon-circle{width:52px;height:52px;border-radius:16px;background:#e8f5f7;display:grid;place-items:center;font-size:1.55rem;margin-bottom:12px}
+  .mini{font-size:.88rem;color:var(--muted)}
+  .big-number{font-size:2rem;font-weight:900;color:var(--navy);letter-spacing:-.04em}
+  .flow{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;align-items:stretch}
+  .flow-step{position:relative;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 12px;text-align:center;min-height:126px;display:flex;flex-direction:column;justify-content:center;box-shadow:0 6px 18px rgba(20,60,85,.07)}
+  .flow-step b{color:var(--navy)}.flow-step span{font-size:.82rem;color:var(--muted);margin-top:5px}
+  .flow-step:not(:last-child):after{content:"→";position:absolute;right:-11px;top:42%;z-index:2;color:var(--blue);font-size:1.35rem;font-weight:900}
+  .toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-bottom:13px}
+  label.control{display:flex;flex-direction:column;gap:5px;font-size:.82rem;font-weight:800;color:var(--navy)}
+  select,input[type=range]{min-width:150px}
+  select{border:1px solid #b9cdd7;border-radius:10px;padding:9px 10px;background:#fff;color:var(--ink)}
+  .btn{border:0;border-radius:11px;padding:10px 14px;font-weight:800;cursor:pointer;background:#e8f2f6;color:var(--navy);transition:.15s transform,.15s background}
+  .btn:hover{transform:translateY(-1px);background:#d9edf3}.btn.primary{background:var(--blue);color:#fff}.btn.primary:hover{background:#155e91}.btn.ghost{border:1px solid var(--line);background:#fff}.btn.active{background:var(--navy);color:#fff}
+  .table-wrap{overflow:auto;border:1px solid var(--line);border-radius:14px;background:#fff}
+  table{width:100%;border-collapse:collapse;font-size:.86rem;white-space:nowrap}
+  th{position:sticky;top:0;background:#eaf3f7;color:var(--navy);text-align:left;padding:10px;border-bottom:1px solid #c9dce4}
+  td{padding:9px 10px;border-bottom:1px solid #e7eef2}.dose-row{background:#fff5df}.obs-row{background:#f5fbfd}.highlight-row{outline:2px solid var(--orange);outline-offset:-2px}
+  code,.code{font-family:Consolas,Monaco,monospace;background:#eef4f6;border-radius:6px;padding:2px 5px;color:#164d6a}
+  pre{white-space:pre-wrap;background:#102f45;color:#e9f8ff;border-radius:14px;padding:16px;overflow:auto;font-size:.84rem;line-height:1.6}
+  .timeline{display:grid;gap:12px}.timeline-row{display:grid;grid-template-columns:110px 1fr;gap:12px;align-items:center}.timeline-label{font-weight:850;color:var(--navy)}
+  .track{height:62px;border-radius:13px;background:linear-gradient(90deg,#edf5f8,#f8fbfc);border:1px solid var(--line);position:relative;overflow:hidden}
+  .track-line{position:absolute;left:5%;right:5%;top:31px;height:3px;background:#bed5df;border-radius:3px}.event{position:absolute;top:12px;transform:translateX(-50%);text-align:center;font-size:.72rem;color:var(--navy);font-weight:750}.event:after{content:"";display:block;width:14px;height:14px;border-radius:50%;background:var(--blue);border:3px solid #fff;box-shadow:0 0 0 2px var(--blue);margin:5px auto}.event.dose:after{background:var(--orange);box-shadow:0 0 0 2px var(--orange)}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.83rem;color:var(--muted);margin-top:8px}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}.dot.dose{background:var(--orange)}.dot.obs{background:var(--blue)}
+  .formula{background:#eff7fa;border:1px dashed #9ac3d0;border-radius:14px;padding:14px;text-align:center;font-family:Cambria,Georgia,serif;font-size:1.12rem;color:var(--navy)}
+  .tank-layout{display:grid;grid-template-columns:270px 1fr;gap:20px;align-items:center}.tank{width:190px;height:250px;border:8px solid var(--navy);border-top:0;border-radius:0 0 30px 30px;margin:auto;position:relative;overflow:hidden;background:#f5fbfd}.liquid{position:absolute;left:0;right:0;bottom:0;height:50%;background:linear-gradient(#6fd0df,#2a9db6);transition:height .25s}.liquid:before{content:"";position:absolute;left:-20%;top:-9px;width:140%;height:18px;border-radius:50%;background:#8adbe5}.inlet{position:absolute;left:50%;top:-34px;width:16px;height:45px;background:var(--orange);transform:translateX(-50%);border-radius:8px}.outlet{position:absolute;right:-40px;bottom:28px;width:42px;height:13px;background:var(--navy);border-radius:0 8px 8px 0}.drip{position:absolute;right:-52px;bottom:12px;color:var(--blue);font-size:1.5rem}.tank-caption{text-align:center;margin-top:12px;color:var(--muted);font-size:.86rem}
+  .slider-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.slider-box{border:1px solid var(--line);border-radius:13px;padding:12px;background:#fbfdfe}.slider-box label{display:flex;justify-content:space-between;font-weight:800;color:var(--navy);font-size:.85rem}.slider-box input{width:100%}
+  .chart-card svg{width:100%;height:auto;display:block;overflow:visible}.chart-title{font-weight:900;color:var(--navy);margin-bottom:8px}.chart-note{font-size:.82rem;color:var(--muted);margin-top:6px}
+  .model-option{display:flex;align-items:flex-start;gap:10px;border:1px solid var(--line);border-radius:13px;padding:11px;background:#fff}.model-option input{margin-top:4px}.model-option b{color:var(--navy)}
+  .run-steps{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;margin:14px 0}.run-step{border:1px solid var(--line);background:#f7fafb;border-radius:12px;padding:10px 7px;text-align:center;font-size:.78rem;color:var(--muted);transition:.25s}.run-step.done{background:#ecf8f2;border-color:#86c7a4;color:#226943}.run-step.current{background:#fff4df;border-color:#e6ae48;color:#8b5b09;transform:translateY(-2px)}
+  .progress{height:10px;border-radius:999px;background:#e6eef2;overflow:hidden}.progress > div{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--teal));transition:width .3s}
+  .result-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}.metric{border:1px solid var(--line);border-radius:14px;padding:14px;background:#fff}.metric .value{font-size:1.65rem;font-weight:900;color:var(--navy)}.metric .label{font-size:.78rem;color:var(--muted)}
+  .model-lib{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.lib-item{border-left:4px solid var(--cyan);background:#f7fbfc;border-radius:11px;padding:12px}.lib-item b{color:var(--navy)}
+  details{border:1px solid var(--line);border-radius:13px;background:#fff;margin:9px 0;padding:0 14px}summary{cursor:pointer;font-weight:850;color:var(--navy);padding:13px 0}details p{margin-top:0}
+  .quiz-question{margin:14px 0;padding:15px;border:1px solid var(--line);border-radius:14px;background:#fff}.quiz-options{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}.quiz-btn{border:1px solid #bbd0d9;border-radius:10px;background:#f7fbfc;padding:8px 11px;cursor:pointer}.quiz-btn.correct{background:#eaf8f0;border-color:#62aa82}.quiz-btn.wrong{background:#fff0f0;border-color:#d47a7a}.feedback{margin-top:8px;font-size:.87rem;font-weight:700}
+  footer{background:#123a5a;color:#d9ecf3;padding:30px 20px;text-align:center}.footer-inner{max-width:900px;margin:auto}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  @media(max-width:900px){.hero-inner,.tank-layout{grid-template-columns:1fr}.hero-visual{display:none}.grid.four,.grid.three{grid-template-columns:repeat(2,1fr)}.flow{grid-template-columns:repeat(3,1fr)}.flow-step:nth-child(3):after{display:none}.run-steps{grid-template-columns:repeat(3,1fr)}.result-grid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:620px){.grid.two,.grid.three,.grid.four,.model-lib{grid-template-columns:1fr}.flow{grid-template-columns:1fr}.flow-step:after{display:none!important}.timeline-row{grid-template-columns:1fr}.slider-grid{grid-template-columns:1fr}.result-grid{grid-template-columns:1fr}h1{font-size:2.35rem}.hero{padding-top:36px}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="hero-inner">
+    <div>
+      <h1>HD‑MTX PopPK:<br>Veriden Modele</h1>
+      <p>Bir ilaç ölçüm tablosu, bilgisayarın anlayacağı yapıya nasıl dönüşür? “Temizlenme”, “dağılım hacmi”, hasta farkı ve kür farkı nasıl modellenir? Bu sayfada gerçek hasta verisi kullanılmadan, küçük bir eğitim veri setiyle bütün süreç tane tane gösterilir.</p>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+      <div class="orb">
+        <div class="sat s1">📋</div><div class="sat s2">⚙️</div><div class="sat s3">📈</div><div class="sat s4">💧</div>
+        <div class="center">VERİ<br>→<br>MODEL</div>
+      </div>
+    </div>
+  </div>
+</header>
+<div class="nav-wrap">
+  <nav class="step-nav" aria-label="Bölümler">
+    <a href="#amac">1. Büyük resim</a><a href="#veri">2. Veri yapısı</a><a href="#zaman">3. Zaman kurgusu</a><a href="#fizik">4. İlaç modeli</a><a href="#model">5. Modeli çalıştır</a><a href="#tani">6. Tanılama</a><a href="#kod">7. Gerçek kod</a><a href="#quiz">8. Mini test</a>
+  </nav>
+</div>
+<main>
+<section id="amac">
+  <div class="section-head"><div class="num">1</div><div><h2>Büyük resim: Modelleme paneli ne yapıyor?</h2><p class="lead">Panelin amacı, farklı hastalardan ve farklı kürlerden gelen ölçümleri tek bir ortak matematiksel açıklama altında toplamak; sonra her hastanın ve her kürün bu ortak yapıdan ne kadar saptığını incelemektir.</p></div></div>
+  <div class="flow" aria-label="Analiz akışı">
+    <div class="flow-step"><b>1 · Veriyi al</b><span>Hasta, kür, doz ve MTX ölçümleri</span></div>
+    <div class="flow-step"><b>2 · Kontrol et</b><span>Eksik, hatalı, sıra dışı değer var mı?</span></div>
+    <div class="flow-step"><b>3 · Uzun formata çevir</b><span>Her olay ayrı satır olur</span></div>
+    <div class="flow-step"><b>4 · Model seç</b><span>1 bölme, BSA, IOV, kreatinin…</span></div>
+    <div class="flow-step"><b>5 · Parametreleri tahmin et</b><span>CL, V ve değişkenlikler</span></div>
+    <div class="flow-step"><b>6 · Uyumunu denetle</b><span>Gözlem–tahmin ve artıklar</span></div>
+  </div>
+  <div class="grid three" style="margin-top:16px">
+    <article class="card accent"><div class="icon-circle">👥</div><h3>Popülasyon</h3><p>Tek bir hastayı değil, tüm hastaları birlikte öğrenir. Böylece “tipik” bir temizlenme ve dağılım hacmi tahmin edilir.</p></article>
+    <article class="card accent"><div class="icon-circle">🧍</div><h3>Hasta farkı — IIV</h3><p>Aynı doz verilse bile hastalar aynı davranmaz. Kişiye özgü kalıcı sapma, bireyler arası değişkenliktir.</p></article>
+    <article class="card accent"><div class="icon-circle">🔁</div><h3>Kür farkı — IOV</h3><p>Aynı hastanın birinci ve ikinci kürü de aynı olmayabilir. Kısa süreli, kürden küre değişen sapma IOV olarak ele alınır.</p></article>
+  </div>
+  <div class="card warning" style="margin-top:16px"><b>Önemli:</b> Bu HTML içindeki “model çalıştırma” bölümü, süreci görünür kılan basitleştirilmiş bir tarayıcı benzetimidir. Gerçek uygulama, <span class="code">nlmixr2</span> ile karışık etkili farmakokinetik tahmin yapar.</div>
+</section>
+
+<section id="veri">
+  <div class="section-head"><div class="num">2</div><div><h2>Önce veri yapısını anlayalım</h2><p class="lead">Eğitim veri setinde 6 hayalî hasta ve her hastanın 2 kürü vardır. Her geniş satır bir kürü temsil eder; 24, 36 ve 42. saat ölçümleri aynı satırdadır.</p></div></div>
+  <div class="grid four">
+    <div class="card soft"><div class="mini">Hayalî hasta</div><div class="big-number">6</div></div>
+    <div class="card soft"><div class="mini">Kür / occasion</div><div class="big-number">12</div></div>
+    <div class="card soft"><div class="mini">MTX gözlemi</div><div class="big-number">36</div></div>
+    <div class="card soft"><div class="mini">Her kürde olay</div><div class="big-number">4</div><div class="mini">1 doz + 3 ölçüm</div></div>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <div class="toolbar">
+      <label class="control">Hasta<select id="patientSelect"></select></label>
+      <label class="control">Kür<select id="cycleSelect"><option value="1">1. kür</option><option value="2">2. kür</option></select></label>
+      <button class="btn active" id="wideBtn">Geniş tabloyu göster</button>
+      <button class="btn" id="longBtn">Seçili kürü uzun formata çevir</button>
+    </div>
+    <div id="dataExplanation" class="card success" style="box-shadow:none;margin-bottom:12px;padding:13px"></div>
+    <div class="table-wrap"><table id="dataTable" aria-label="Eğitim veri tablosu"></table></div>
+  </div>
+  <div class="grid two" style="margin-top:16px">
+    <div class="card">
+      <h3>Neden uzun format?</h3>
+      <p>Model, “satır = olay” mantığıyla çalışır. Bir satırda doz verilir; sonraki satırlarda ölçüm yapılır. Böylece bilgisayar hangi anda ilaç girdiğini ve hangi anda kan sonucu alındığını ayırt eder.</p>
+      <div class="formula">1 kür → 1 doz satırı + 3 gözlem satırı</div>
+    </div>
+    <div class="card">
+      <h3>Temel sütunların sözlüğü</h3>
+      <div class="table-wrap"><table><thead><tr><th>Sütun</th><th>Lise düzeyinde anlamı</th></tr></thead><tbody>
+        <tr><td><code>ID</code></td><td>Hangi hasta?</td></tr><tr><td><code>OCC</code></td><td>Hastanın kaçıncı kürü?</td></tr><tr><td><code>TAD</code></td><td>Bu kürün başlangıcından kaç saat geçti?</td></tr><tr><td><code>AMT</code></td><td>Vücuda verilen toplam ilaç miktarı</td></tr><tr><td><code>RATE</code></td><td>İlaç 24 saatte hangi hızla verildi?</td></tr><tr><td><code>DV</code></td><td>Laboratuvarda ölçülen MTX konsantrasyonu</td></tr><tr><td><code>EVID</code></td><td>Bu satır doz mu, ölçüm mü?</td></tr><tr><td><code>MDV</code></td><td>Bu satırda kullanılabilir ölçüm var mı?</td></tr>
+      </tbody></table></div>
+    </div>
+  </div>
+</section>
+
+<section id="zaman">
+  <div class="section-head"><div class="num">3</div><div><h2>Üç farklı “zaman” fikrini karıştırmayalım</h2><p class="lead">Kodda klinik zaman, teknik model zamanı ve gerçek takvim aralığı farklı amaçlarla saklanır. Aşağıdaki düğmeler aynı hastanın iki kürünü üç ayrı bakışla gösterir.</p></div></div>
+  <div class="card">
+    <div class="toolbar"><button class="btn active time-mode" data-mode="tad">Klinik TAD</button><button class="btn time-mode" data-mode="technical">Teknik TIME</button><button class="btn time-mode" data-mode="calendar">Gerçek takvim aralığı</button></div>
+    <div id="timelineNote" class="card soft" style="box-shadow:none;padding:13px;margin-bottom:12px"></div>
+    <div id="timeline" class="timeline"></div>
+    <div class="legend"><span><i class="dot dose"></i>Doz başlangıcı</span><span><i class="dot obs"></i>Kan ölçümü</span></div>
+  </div>
+  <div class="grid two" style="margin-top:16px">
+    <div class="card danger"><h3><code>TIME = 72</code> ne demek değildir?</h3><p>İkinci kürün gerçekten 72 saat sonra yapıldığı anlamına gelmez. Bu yalnızca olayların bilgisayarda monoton sırada durması için kullanılan teknik bir bloktur.</p></div>
+    <div class="card success"><h3><code>EVID = 4</code> ne sağlar?</h3><p>İkinci kür başlarken önceki kürden kalan matematiksel ilaç miktarını sıfırlar ve yeni dozu başlatır. Böylece kürler arasında farmakokinetik taşıma kabul edilmez.</p></div>
+  </div>
+</section>
+
+<section id="fizik">
+  <div class="section-head"><div class="num">4</div><div><h2>Bir bölmeli modeli “su tankı” gibi düşünelim</h2><p class="lead">Vücut tek bir karışım tankı gibi sadeleştirilir. İnfüzyon ilacı içeri verir; temizlenme ilacı dışarı çıkarır; dağılım hacmi ise aynı ilaç miktarının ne kadar seyrek veya yoğun görüneceğini etkiler.</p></div></div>
+  <div class="card">
+    <div class="tank-layout">
+      <div>
+        <div style="position:relative;width:250px;margin:auto;padding-top:35px"><div class="tank"><div class="inlet"></div><div class="liquid" id="liquid"></div><div class="outlet"></div><div class="drip">💧</div></div></div>
+        <div class="tank-caption" id="tankCaption"></div>
+      </div>
+      <div>
+        <div class="slider-grid">
+          <div class="slider-box"><label>Doz <span id="doseVal"></span></label><input id="doseSlider" type="range" min="2000" max="8500" step="100" value="4500"></div>
+          <div class="slider-box"><label>Ağırlık <span id="wtVal"></span></label><input id="wtSlider" type="range" min="10" max="65" step="1" value="25"></div>
+          <div class="slider-box"><label>Temizlenme, CL <span id="clVal"></span></label><input id="clSlider" type="range" min="2" max="12" step="0.1" value="6"></div>
+          <div class="slider-box"><label>Dağılım hacmi, V <span id="vVal"></span></label><input id="vSlider" type="range" min="8" max="60" step="1" value="24"></div>
+          <div class="slider-box" style="grid-column:1/-1"><label>Zaman <span id="timeVal"></span></label><input id="timeSlider" type="range" min="0" max="42" step="1" value="24"></div>
+        </div>
+        <div id="physicsSentence" class="card soft" style="box-shadow:none;margin-top:12px;padding:13px"></div>
+      </div>
+    </div>
+  </div>
+  <div class="grid two" style="margin-top:16px">
+    <div class="card chart-card"><div class="chart-title">Tahmin edilen konsantrasyon–zaman eğrisi</div><div id="physicsChart"></div><div class="chart-note">Turuncu çizgi: 24 saatlik infüzyonun bittiği an. Dikey eksen logaritmiktir; çünkü 80’den 0,2’ye kadar çok geniş bir aralık vardır.</div></div>
+    <div class="card">
+      <h3>İki ana parametre</h3>
+      <p><b>CL — Temizlenme:</b> Vücudun bir saatte ne kadar “ilaçtan arınmış sıvı hacmi” oluşturabildiğini anlatır. CL yükselirse ilaç daha hızlı azalır.</p>
+      <p><b>V — Dağılım hacmi:</b> İlacın vücutta ne kadar geniş bir hacme yayılmış gibi davrandığını anlatır. Aynı miktar daha büyük hacme yayılırsa konsantrasyon daha düşük olur.</p>
+      <div class="formula">Azalma hızı: k = CL / V</div>
+      <p class="mini">Gerçekte vücut tek tank değildir. 1-bölmeli model, karmaşık biyolojiyi işe yarar bir matematiksel özet hâline getirir.</p>
+    </div>
+  </div>
+</section>
+
+<section id="model">
+  <div class="section-head"><div class="num">5</div><div><h2>Şimdi küçük eğitim modelini çalıştıralım</h2><p class="lead">Bir model seçin. Tarayıcı, farklı CL ve V değerlerini dener; ölçülen değerlerle tahminleri karşılaştırır ve hata puanı en düşük olan çözümü bulur.</p></div></div>
+  <div class="grid two">
+    <div class="card">
+      <h3>A · Model seçimi</h3>
+      <label class="model-option"><input type="radio" name="modelChoice" value="wt" checked><span><b>Temel 1-bölmeli — ağırlık</b><br><small>Ağır ve hafif hastalarda CL ile V’yi ağırlığa göre ölçekler.</small></span></label>
+      <label class="model-option" style="margin-top:8px"><input type="radio" name="modelChoice" value="bsa"><span><b>Temel 1-bölmeli — BSA</b><br><small>Ölçekleme için vücut yüzey alanını kullanır.</small></span></label>
+      <label class="model-option" style="margin-top:8px"><input type="radio" name="modelChoice" value="iov"><span><b>IOV — kür farkını ekle</b><br><small>Aynı hastanın her küründe CL’nin biraz değişmesine izin verir.</small></span></label>
+      <label class="model-option" style="margin-top:8px"><input type="radio" name="modelChoice" value="cre"><span><b>IOV + kreatinin</b><br><small>Kür farkına ek olarak kreatininin CL ile ilişkisini sınar.</small></span></label>
+    </div>
+    <div class="card">
+      <h3>B · Gerçek panelde tahmin yöntemi</h3>
+      <label class="model-option"><input type="radio" name="estChoice" value="saem" checked><span><b>SAEM</b><br><small>Rastgele etkileri örnekleme ve yinelemelerle öğrenir. Karmaşık modellerde sık kullanılır.</small></span></label>
+      <label class="model-option" style="margin-top:8px"><input type="radio" name="estChoice" value="focei"><span><b>FOCEI</b><br><small>Her bireyin çevresinde matematiksel bir yaklaşım kurarak olasılığı eniyiler.</small></span></label>
+      <div class="card warning" style="box-shadow:none;margin-top:12px;padding:12px"><b>Bu HTML’de:</b> İki yöntem yalnızca süreç anlatımı için seçilir; hesaplamada şeffaf bir ızgara araması kullanılır. Gerçek R paneli seçilen SAEM veya FOCEI motorunu çalıştırır.</div>
+    </div>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <div class="toolbar"><button class="btn primary" id="runModelBtn">▶ Modeli çalıştır</button><span id="runStatus" class="mini">Henüz çalıştırılmadı.</span></div>
+    <div class="run-steps" id="runSteps">
+      <div class="run-step">1<br>Başlangıç değerleri</div><div class="run-step">2<br>Her ölçümü tahmin et</div><div class="run-step">3<br>Hataları hesapla</div><div class="run-step">4<br>Parametreleri değiştir</div><div class="run-step">5<br>En iyi çözümü seç</div><div class="run-step">6<br>Tanılama üret</div>
+    </div>
+    <div class="progress"><div id="progressBar"></div></div>
+    <div id="modelResults" style="display:none">
+      <div class="result-grid" id="metricGrid"></div>
+      <div id="modelInterpretation" class="card success" style="box-shadow:none;margin-top:12px"></div>
+    </div>
+  </div>
+  <div class="grid two" style="margin-top:16px">
+    <div class="card chart-card"><div class="chart-title">Seçili hasta ve kür: gözlem ile model eğrisi</div><div class="toolbar"><label class="control">Profil<select id="profileSelect"></select></label></div><div id="profileChart"></div></div>
+    <div class="card"><h3>Model karşılaştırma defteri</h3><p class="mini">Farklı modelleri sırayla çalıştırın. Hata puanı daha düşük olan model veriyi daha iyi açıklıyor olabilir; fakat daha karmaşık modelin gerçekten gerekli olup olmadığı ayrıca değerlendirilir.</p><div class="table-wrap"><table id="comparisonTable"><thead><tr><th>Model</th><th>Log-RMSE</th><th>Yaklaşık % hata</th><th>Parametre sayısı</th></tr></thead><tbody><tr><td colspan="4">Henüz model çalıştırılmadı.</td></tr></tbody></table></div></div>
+  </div>
+  <details><summary>Gerçek panelde bulunan 8 model seçeneğini gör</summary><div class="model-lib">
+    <div class="lib-item"><b>1. Temel 1-bölmeli — ağırlık</b><br><span class="mini">CL ∝ ağırlık<sup>0,75</sup>, V ∝ ağırlık</span></div>
+    <div class="lib-item"><b>2. Temel 1-bölmeli — BSA</b><br><span class="mini">CL ve V, normalize BSA ile ölçeklenir.</span></div>
+    <div class="lib-item"><b>3. Temel 2-bölmeli</b><br><span class="mini">Merkez ve çevresel bölme ekler; Q ve Vp tahmin edilir.</span></div>
+    <div class="lib-item"><b>4. CL üzerinde IOV</b><br><span class="mini">Her kürün CL sapmasına izin verir.</span></div>
+    <div class="lib-item"><b>5. IOV + kreatinin</b><br><span class="mini">Böbrek göstergesi CL’yi açıklıyor mu?</span></div>
+    <div class="lib-item"><b>6. IOV + kür aralığı</b><br><span class="mini">Önceki kürden geçen gün sayısı CL ile ilişkili mi?</span></div>
+    <div class="lib-item"><b>7. IOV + takvim yılı</b><br><span class="mini">Yıllar içinde sistematik eğilim var mı?</span></div>
+    <div class="lib-item"><b>8. IOV + mevsimsellik</b><br><span class="mini">Sinüs ve kosinüs ile yıllık döngü sınanır.</span></div>
+  </div></details>
+</section>
+
+<section id="tani">
+  <div class="section-head"><div class="num">6</div><div><h2>Model bittiğinde yalnız sayıya bakılmaz</h2><p class="lead">İyi bir model, ölçümleri yalnızca ortalama olarak yakalamaz; farklı zamanlarda ve farklı büyüklüklerde sistematik hata bırakmamalıdır.</p></div></div>
+  <div class="grid two">
+    <div class="card chart-card"><div class="chart-title">Gözlenen değer — tahmin edilen değer</div><div id="predScatter"></div><div class="chart-note">Noktalar köşegen çizgiye yakınsa gözlem ile tahmin birbirine yakındır.</div></div>
+    <div class="card chart-card"><div class="chart-title">Artık hata — zamana göre</div><div id="residualChart"></div><div class="chart-note">Artıklar sıfırın çevresinde dağılmalıdır. Belirgin bir eğri veya huni şekli, eksik bir yapı düşündürebilir.</div></div>
+  </div>
+  <div class="grid three" style="margin-top:16px">
+    <div class="card"><h3>Yakınsama</h3><p>Algoritma artık daha iyi bir çözüm bulamıyor ve kararlı bir noktada duruyor mu?</p></div>
+    <div class="card"><h3>Kesinlik</h3><p>Parametre tahminleri çok belirsiz mi? Gerçek analizde standart hata ve %RSE incelenir.</p></div>
+    <div class="card"><h3>Bilimsel anlam</h3><p>İstatistiksel olarak daha iyi görünen ek değişken, klinik olarak da mantıklı ve güvenilir mi?</p></div>
+  </div>
+</section>
+
+<section id="kod">
+  <div class="section-head"><div class="num">7</div><div><h2>Yüklediğiniz gerçek R kodunda düğmeye basınca ne oluyor?</h2><p class="lead">Modelleme paneli sade görünür; fakat düğmenin arkasında aşağıdaki zincir çalışır.</p></div></div>
+  <div class="grid two">
+    <div class="card">
+      <h3>Panelde görülenler</h3>
+      <pre>Model: [MODEL_LIBRARY içinden seçim]
+Tahmin yöntemi: SAEM veya FOCEI
+[Modeli çalıştır] düğmesi</pre>
+      <h3>Arka plandaki sıra</h3>
+      <ol>
+        <li>Hazırlanmış uzun veri alınır: <code>b$long</code></li>
+        <li>Seçilen model fonksiyonu bulunur.</li>
+        <li><code>fit_model()</code> seçilen tahmin motorunu hazırlar.</li>
+        <li><code>nlmixr2est::nlmixr2()</code> parametreleri tahmin eder.</li>
+        <li>Sonuç özeti çıkarılır ve grafikler üretilir.</li>
+        <li>Fit nesnesinin yazılı çıktısı panelde gösterilir.</li>
+      </ol>
+    </div>
+    <div class="card">
+      <h3>Kodun sadeleştirilmiş karşılığı</h3>
+      <pre>f &lt;- fit_model(
+  MODEL_LIBRARY[[seçilen_model]],
+  hazırlanmış_uzun_veri,
+  est = seçilen_yöntem
+)
+
+özet &lt;- extract_fit_summary(f)
+grafikler &lt;- generate_all_plots(özet, fit = f)</pre>
+      <p><b>SAEM seçilirse:</b> 300 ısınma yinelemesi ve 500 EM yinelemesi için kontrol hazırlanır.</p>
+      <p><b>FOCEI seçilirse:</b> FOCEI kontrolü hazırlanır ve ilerleme belirli aralıklarla yazdırılır.</p>
+    </div>
+  </div>
+  <div class="card warning" style="margin-top:16px"><b>Modelleme sırası açısından en güvenli eğitim yaklaşımı:</b> önce temel yapıyı seçmek, sonra IOV’yi eklemek, ardından klinik kovaryatları tek tek sınamak; takvim yılı, kür aralığı ve mevsimsellik adaylarını doğrudan aynı modele yığmamaktır.</div>
+  <details><summary>1-bölmeli ağırlık modelinin matematiksel özeti</summary>
+    <div class="formula">CL = tipik CL × hasta etkisi × (ağırlık / medyan ağırlık)<sup>0,75</sup></div><br>
+    <div class="formula">V = tipik V × hasta etkisi × (ağırlık / medyan ağırlık)</div><br>
+    <div class="formula">d(Merkezdeki ilaç)/dt = − (CL / V) × Merkezdeki ilaç</div>
+    <p class="mini">“Hasta etkisi” gerçek kodda eta ile, “kür etkisi” ise IOV terimiyle logaritmik ölçekte modele eklenir.</p>
+  </details>
+</section>
+
+<section id="quiz">
+  <div class="section-head"><div class="num">8</div><div><h2>Mini test: Ana fikirler oturdu mu?</h2><p class="lead">Seçeneğe tıklayın; yanıt hemen açıklansın.</p></div></div>
+  <div class="quiz-question" data-answer="b"><b>1. Bir kür geniş tablodan uzun formata çevrilince kaç temel olay satırı oluşur?</b><div class="quiz-options"><button class="quiz-btn" data-choice="a">1</button><button class="quiz-btn" data-choice="b">4</button><button class="quiz-btn" data-choice="c">24</button></div><div class="feedback"></div></div>
+  <div class="quiz-question" data-answer="c"><b>2. İkinci kür başlangıcındaki EVID=4 neyi anlatır?</b><div class="quiz-options"><button class="quiz-btn" data-choice="a">Dördüncü ölçüm</button><button class="quiz-btn" data-choice="b">Dört kat doz</button><button class="quiz-btn" data-choice="c">Kompartımanı sıfırla ve yeni dozu başlat</button></div><div class="feedback"></div></div>
+  <div class="quiz-question" data-answer="a"><b>3. CL yükselirse, diğer koşullar aynıyken ne beklenir?</b><div class="quiz-options"><button class="quiz-btn" data-choice="a">İlaç daha hızlı azalır</button><button class="quiz-btn" data-choice="b">İlaç hiç azalmaz</button><button class="quiz-btn" data-choice="c">Kür numarası değişir</button></div><div class="feedback"></div></div>
+</section>
+</main>
+<footer><div class="footer-inner"><b>HD‑MTX PopPK Eğitim Modülü</b><br><span class="mini" style="color:#cde3ec">Bu dosyadaki tüm hasta adları ve sayısal kayıtlar eğitim amacıyla üretilmiştir; gerçek hasta verisi içermez. Klinik karar vermek için kullanılmaz.</span></div></footer>
+<script>
+const MW = 454.44;
+const toyWide = [
+ {id:'P01',name:'Ada',sex:'K',age:4,wt:13,bsa:.58,occ:1,date:'2026-01-08',dose:2900,cre:.22,c24:65.08,c36:1.48,c42:.22},
+ {id:'P01',name:'Ada',sex:'K',age:4,wt:13,bsa:.58,occ:2,date:'2026-01-22',dose:2900,cre:.24,c24:79.97,c36:3.05,c42:.55},
+ {id:'P02',name:'Bora',sex:'E',age:6,wt:17,bsa:.70,occ:1,date:'2026-02-03',dose:3500,cre:.27,c24:70.14,c36:1.53,c42:.23},
+ {id:'P02',name:'Bora',sex:'E',age:6,wt:17,bsa:.70,occ:2,date:'2026-02-17',dose:3500,cre:.29,c24:59.38,c36:.72,c42:.09},
+ {id:'P03',name:'Cem',sex:'E',age:8,wt:22,bsa:.86,occ:1,date:'2026-03-10',dose:4300,cre:.31,c24:76.50,c36:3.60,c42:.74},
+ {id:'P03',name:'Cem',sex:'E',age:8,wt:22,bsa:.86,occ:2,date:'2026-03-25',dose:4300,cre:.34,c24:62.73,c36:2.32,c42:.47},
+ {id:'P04',name:'Duru',sex:'K',age:10,wt:29,bsa:1.05,occ:1,date:'2026-04-06',dose:5250,cre:.36,c24:66.49,c36:3.92,c42:1.01},
+ {id:'P04',name:'Duru',sex:'K',age:10,wt:29,bsa:1.05,occ:2,date:'2026-04-20',dose:5250,cre:.39,c24:57.62,c36:3.03,c42:.72},
+ {id:'P05',name:'Efe',sex:'E',age:13,wt:43,bsa:1.36,occ:1,date:'2026-05-12',dose:6800,cre:.48,c24:83.23,c36:7.20,c42:2.30},
+ {id:'P05',name:'Efe',sex:'E',age:13,wt:43,bsa:1.36,occ:2,date:'2026-05-27',dose:6800,cre:.52,c24:99.59,c36:15.71,c42:5.23},
+ {id:'P06',name:'Gül',sex:'K',age:16,wt:61,bsa:1.66,occ:1,date:'2026-06-09',dose:8300,cre:.62,c24:73.03,c36:6.04,c42:1.71},
+ {id:'P06',name:'Gül',sex:'K',age:16,wt:61,bsa:1.66,occ:2,date:'2026-06-23',dose:8300,cre:.66,c24:73.99,c36:8.23,c42:3.23}
+];
+const patients = [...new Map(toyWide.map(r=>[r.id,{id:r.id,name:r.name}])).values()];
+const median = arr => { const a=[...arr].sort((x,y)=>x-y), n=a.length; return n%2?a[(n-1)/2]:(a[n/2-1]+a[n/2])/2 };
+const wtMed = median(toyWide.filter(r=>r.occ===1).map(r=>r.wt));
+const creMed = median(toyWide.map(r=>r.cre));
+const fmt = (x,d=2)=>Number(x).toLocaleString('tr-TR',{minimumFractionDigits:d,maximumFractionDigits:d});
+const patientSelect=document.getElementById('patientSelect'), cycleSelect=document.getElementById('cycleSelect');
+patients.forEach(p=>patientSelect.insertAdjacentHTML('beforeend',`<option value="${p.id}">${p.id} · ${p.name}</option>`));
+const profileSelect=document.getElementById('profileSelect');
+const doseSlider=document.getElementById('doseSlider'), wtSlider=document.getElementById('wtSlider'), clSlider=document.getElementById('clSlider'), vSlider=document.getElementById('vSlider'), timeSlider=document.getElementById('timeSlider');
+const doseVal=document.getElementById('doseVal'), wtVal=document.getElementById('wtVal'), clVal=document.getElementById('clVal'), vVal=document.getElementById('vVal'), timeVal=document.getElementById('timeVal');
+const liquid=document.getElementById('liquid'), tankCaption=document.getElementById('tankCaption'), physicsSentence=document.getElementById('physicsSentence'), physicsChart=document.getElementById('physicsChart');
+const metricGrid=document.getElementById('metricGrid'), modelInterpretation=document.getElementById('modelInterpretation'), modelResults=document.getElementById('modelResults');
+const predScatter=document.getElementById('predScatter'), residualChart=document.getElementById('residualChart'), profileChart=document.getElementById('profileChart');
+const progressBar=document.getElementById('progressBar'), runModelBtn=document.getElementById('runModelBtn'), runStatus=document.getElementById('runStatus'), quiz=document.getElementById('quiz');
+toyWide.forEach(r=>profileSelect.insertAdjacentHTML('beforeend',`<option value="${r.id}-${r.occ}">${r.id} ${r.name} · ${r.occ}. kür</option>`));
+let tableMode='wide', timeMode='tad', lastFit=null, modelRuns=[];
+function selectedRow(){return toyWide.find(r=>r.id===patientSelect.value && r.occ===+cycleSelect.value)}
+function wideToLong(r){
+ const amt=r.dose*1000/MW, rate=amt/24, base=(r.occ-1)*72, evid=r.occ===1?1:4;
+ return [
+  {ID:r.id,OCC:r.occ,TIME:base,TAD:0,AMT:amt,RATE:rate,DV:null,EVID:evid,MDV:1,olay:r.occ===1?'İlk doz':'Reset + yeni doz'},
+  {ID:r.id,OCC:r.occ,TIME:base+24,TAD:24,AMT:null,RATE:null,DV:r.c24,EVID:0,MDV:0,olay:'24. saat ölçümü'},
+  {ID:r.id,OCC:r.occ,TIME:base+36,TAD:36,AMT:null,RATE:null,DV:r.c36,EVID:0,MDV:0,olay:'36. saat ölçümü'},
+  {ID:r.id,OCC:r.occ,TIME:base+42,TAD:42,AMT:null,RATE:null,DV:r.c42,EVID:0,MDV:0,olay:'42. saat ölçümü'}
+ ]
+}
+function renderData(){
+ const table=document.getElementById('dataTable'), r=selectedRow(), exp=document.getElementById('dataExplanation');
+ document.getElementById('wideBtn').classList.toggle('active',tableMode==='wide');document.getElementById('longBtn').classList.toggle('active',tableMode==='long');
+ if(tableMode==='wide'){
+  exp.innerHTML='<b>Geniş format:</b> Bir satır bir kürü temsil eder. 24, 36 ve 42. saat sonuçları ayrı sütunlardadır.';
+  table.innerHTML='<thead><tr><th>ID</th><th>Ad</th><th>Yaş</th><th>Ağırlık</th><th>BSA</th><th>Kür</th><th>Tarih</th><th>Doz mg</th><th>Kreatinin</th><th>MTX 24s</th><th>MTX 36s</th><th>MTX 42s</th></tr></thead><tbody>'+toyWide.map(x=>`<tr class="${x.id===r.id&&x.occ===r.occ?'highlight-row':''}"><td>${x.id}</td><td>${x.name}</td><td>${x.age}</td><td>${fmt(x.wt,1)}</td><td>${fmt(x.bsa,2)}</td><td>${x.occ}</td><td>${x.date}</td><td>${x.dose}</td><td>${fmt(x.cre,2)}</td><td>${fmt(x.c24,2)}</td><td>${fmt(x.c36,2)}</td><td>${fmt(x.c42,2)}</td></tr>`).join('')+'</tbody>';
+ } else {
+  exp.innerHTML=`<b>Uzun format:</b> ${r.id} ${r.name}, ${r.occ}. kür tek satırdan dört olaya ayrıldı. Sarı satır ilaç girişini, mavi satırlar laboratuvar ölçümlerini gösterir.`;
+  const long=wideToLong(r);
+  table.innerHTML='<thead><tr><th>ID</th><th>OCC</th><th>TIME</th><th>TAD</th><th>AMT µmol</th><th>RATE µmol/s</th><th>DV µmol/L</th><th>EVID</th><th>MDV</th><th>Olay</th></tr></thead><tbody>'+long.map((x,i)=>`<tr class="${i===0?'dose-row':'obs-row'}"><td>${x.ID}</td><td>${x.OCC}</td><td>${x.TIME}</td><td>${x.TAD}</td><td>${x.AMT==null?'—':fmt(x.AMT,1)}</td><td>${x.RATE==null?'—':fmt(x.RATE,1)}</td><td>${x.DV==null?'—':fmt(x.DV,2)}</td><td>${x.EVID}</td><td>${x.MDV}</td><td>${x.olay}</td></tr>`).join('')+'</tbody>';
+ }
+ renderTimeline();
+}
+document.getElementById('wideBtn').onclick=()=>{tableMode='wide';renderData()};document.getElementById('longBtn').onclick=()=>{tableMode='long';renderData()};patientSelect.onchange=renderData;cycleSelect.onchange=renderData;
+function daysBetween(a,b){return Math.round((new Date(b)-new Date(a))/86400000)}
+function track(events,max,label){return `<div class="timeline-row"><div class="timeline-label">${label}</div><div class="track"><div class="track-line"></div>${events.map(e=>`<div class="event ${e.dose?'dose':''}" style="left:${5+90*e.x/max}%"><span>${e.label}</span></div>`).join('')}</div></div>`}
+function renderTimeline(){
+ const id=patientSelect.value, rs=toyWide.filter(r=>r.id===id), note=document.getElementById('timelineNote'), box=document.getElementById('timeline');
+ document.querySelectorAll('.time-mode').forEach(b=>b.classList.toggle('active',b.dataset.mode===timeMode));
+ if(timeMode==='tad'){
+  note.innerHTML='<b>TAD:</b> Her kür kendi içinde yeniden 0’dan başlar. Klinisyen için asıl anlamlı zaman budur: infüzyon başlangıcından 0, 24, 36 ve 42 saat.';
+  box.innerHTML=rs.map(r=>track([{x:0,label:'0s',dose:1},{x:24,label:'24s'},{x:36,label:'36s'},{x:42,label:'42s'}],42,`${r.occ}. kür`)).join('');
+ } else if(timeMode==='technical'){
+  note.innerHTML='<b>Teknik TIME:</b> Birinci kür 0–42, ikinci kür 72–114 saat bloklarına yerleştirilir. 72 saat yalnız sıralama aracıdır.';
+  const ev=[];rs.forEach(r=>{const b=(r.occ-1)*72;ev.push({x:b,label:`K${r.occ}: ${b}s`,dose:1},{x:b+24,label:`${b+24}s`},{x:b+36,label:`${b+36}s`},{x:b+42,label:`${b+42}s`})});box.innerHTML=track(ev,114,`${id} · tek teknik eksen`);
+ } else {
+  const gap=daysBetween(rs[0].date,rs[1].date), max=gap*24+42, ev=[];rs.forEach((r,i)=>{const b=i===0?0:gap*24;ev.push({x:b,label:`${r.date}`,dose:1},{x:b+24,label:'24s'},{x:b+36,label:'36s'},{x:b+42,label:'42s'})});
+  note.innerHTML=`<b>Gerçek takvim:</b> Bu hastanın iki kürü arasında ${gap} gün vardır. Bu fark PK için TIME eksenine taşınmaz; <code>GAP_D=${gap}</code> kovaryatı olarak saklanır.`;box.innerHTML=track(ev,max,`${id} · gerçek aralık`);
+ }
+}
+document.querySelectorAll('.time-mode').forEach(b=>b.onclick=()=>{timeMode=b.dataset.mode;renderTimeline()});
+function concentration(doseMg,cl,v,t){const amt=doseMg*1000/MW,rate=amt/24,k=cl/v;if(t<=24)return rate/cl*(1-Math.exp(-k*t));const c24=rate/cl*(1-Math.exp(-k*24));return c24*Math.exp(-k*(t-24))}
+function svgLineChart(series,{logY=false,xMax=42,yLabel='',xLabel='',vertical=24}={}){
+ const W=760,H=365,m={l:64,r:18,t:20,b:55};let vals=series.flatMap(s=>s.values).filter(p=>p.y>0),ymin=Math.min(...vals.map(p=>p.y)),ymax=Math.max(...vals.map(p=>p.y));if(logY){ymin=Math.max(.03,ymin*.7);ymax*=1.35}else{ymin=Math.min(0,ymin);ymax*=1.15}const ty=y=>logY?Math.log10(y):y,lo=ty(ymin),hi=ty(ymax),sx=x=>m.l+x/xMax*(W-m.l-m.r),sy=y=>m.t+(hi-ty(Math.max(y,ymin)))/(hi-lo)*(H-m.t-m.b);
+ let g=`<svg viewBox="0 0 ${W} ${H}" role="img"><rect x="${m.l}" y="${m.t}" width="${W-m.l-m.r}" height="${H-m.t-m.b}" rx="9" fill="#fbfdfe" stroke="#dbe7ec"/>`;
+ for(let i=0;i<=5;i++){const yy=m.t+i*(H-m.t-m.b)/5;let val=logY?Math.pow(10,hi-i*(hi-lo)/5):ymax-i*(ymax-ymin)/5;g+=`<line x1="${m.l}" y1="${yy}" x2="${W-m.r}" y2="${yy}" stroke="#e3edf1"/><text x="${m.l-9}" y="${yy+4}" text-anchor="end" font-size="11" fill="#5b7280">${val>=10?fmt(val,0):fmt(val,2)}</text>`}
+ for(let i=0;i<=6;i++){const x=xMax*i/6,xx=sx(x);g+=`<line x1="${xx}" y1="${H-m.b}" x2="${xx}" y2="${H-m.b+5}" stroke="#91aab5"/><text x="${xx}" y="${H-m.b+20}" text-anchor="middle" font-size="11" fill="#5b7280">${fmt(x,0)}</text>`}
+ if(vertical!=null){const xx=sx(vertical);g+=`<line x1="${xx}" y1="${m.t}" x2="${xx}" y2="${H-m.b}" stroke="#f2a93b" stroke-width="2" stroke-dasharray="6 5"/><text x="${xx+5}" y="${m.t+14}" font-size="11" fill="#9b6612">İnfüzyon biter</text>`}
+ const colors=['#1f6fa8','#f2a93b','#15847b','#c95c5c'];series.forEach((s,si)=>{const pts=s.values.map(p=>`${sx(p.x)},${sy(p.y)}`).join(' ');if(s.line!==false)g+=`<polyline points="${pts}" fill="none" stroke="${s.color||colors[si]}" stroke-width="${s.width||3}" stroke-linejoin="round" stroke-linecap="round" ${s.dash?'stroke-dasharray="6 5"':''}/>`;if(s.points) s.values.forEach(p=>g+=`<circle cx="${sx(p.x)}" cy="${sy(p.y)}" r="5" fill="${s.color||colors[si]}" stroke="#fff" stroke-width="2"><title>${s.name||''}: ${fmt(p.y,2)}</title></circle>`)});
+ g+=`<text x="${(m.l+W-m.r)/2}" y="${H-9}" text-anchor="middle" font-size="12" fill="#45616f">${xLabel}</text><text transform="translate(16 ${(m.t+H-m.b)/2}) rotate(-90)" text-anchor="middle" font-size="12" fill="#45616f">${yLabel}</text></svg>`;return g;
+}
+function updatePhysics(){
+ const dose=+doseSlider.value,wt=+wtSlider.value,cl=+clSlider.value,v=+vSlider.value,t=+timeSlider.value,c=concentration(dose,cl,v,t);doseVal.textContent=dose+' mg';wtVal.textContent=wt+' kg';clVal.textContent=fmt(cl,1)+' L/saat';vVal.textContent=v+' L';timeVal.textContent=t+' saat';const level=Math.max(5,Math.min(92,18+Math.log10(Math.max(c,.05))*24));liquid.style.height=level+'%';tankCaption.innerHTML=`Tahmini konsantrasyon: <b>${fmt(c,2)} µmol/L</b>`;
+ physicsSentence.innerHTML=`Bu ayarlarda <b>k = CL/V = ${fmt(cl/v,3)} /saat</b>. ${t<=24?'İlaç hâlâ infüzyonla tanka giriyor.':'İnfüzyon bitti; artık yalnızca temizlenme ile azalıyor.'} CL artırılırsa eğri daha hızlı düşer; V artırılırsa azalma daha yavaş olabilir.`;
+ const vals=[];for(let x=0;x<=42;x+=.5)vals.push({x,y:Math.max(.03,concentration(dose,cl,v,x))});physicsChart.innerHTML=svgLineChart([{name:'Tahmin',values:vals,color:'#1f6fa8'}],{logY:true,xMax:42,yLabel:'MTX (µmol/L)',xLabel:'İnfüzyon başlangıcından saat'});
+}
+['doseSlider','wtSlider','clSlider','vSlider','timeSlider'].forEach(id=>document.getElementById(id).addEventListener('input',updatePhysics));
+function modelName(m){return {wt:'Temel 1-bölmeli · ağırlık',bsa:'Temel 1-bölmeli · BSA',iov:'IOV · kür farkı',cre:'IOV + kreatinin'}[m]}
+function clFor(r,p,f=1){if(p.model==='bsa')return p.cl*(r.bsa/1.73);let base=p.cl*Math.pow(r.wt/wtMed,.75);if(p.model==='cre')base*=Math.pow(r.cre/creMed,p.theta);return base*f}
+function vFor(r,p){if(p.model==='bsa')return p.v*(r.bsa/1.73);return p.v*(r.wt/wtMed)}
+function evalParams(p){let sse=0,n=0,factors={};const fc=[.72,.80,.88,.96,1,1.04,1.12,1.22,1.32],useIov=['iov','cre'].includes(p.model);for(const r of toyWide){let best={score:Infinity,f:1};const candidates=useIov?fc:[1];for(const f of candidates){let sc=0;for(const [t,o] of [[24,r.c24],[36,r.c36],[42,r.c42]]){const pr=Math.max(.001,concentration(r.dose,clFor(r,p,f),vFor(r,p),t));const e=Math.log(o)-Math.log(pr);sc+=e*e}if(useIov)sc+=1.8*Math.pow(Math.log(f),2);if(sc<best.score)best={score:sc,f}}sse+=best.score-(useIov?1.8*Math.pow(Math.log(best.f),2):0);n+=3;factors[r.id+'-'+r.occ]=best.f}return {sse,n,factors}}
+function fitModel(model){let best={sse:Infinity};let clStart,clEnd,clStep,vStart,vEnd,vStep,thetas=[0];if(model==='bsa'){clStart=6;clEnd=22;clStep=.5;vStart=18;vEnd=80;vStep=2}else{clStart=3;clEnd=10;clStep=.25;vStart=10;vEnd=42;vStep=1}if(model==='cre')thetas=[-1.0,-.8,-.6,-.4,-.2,0,.2,.4];for(let cl=clStart;cl<=clEnd+1e-9;cl+=clStep){for(let v=vStart;v<=vEnd+1e-9;v+=vStep){for(const theta of thetas){const p={model,cl,v,theta};const ev=evalParams(p);if(ev.sse<best.sse)best={...p,...ev}}}}best.rmse=Math.sqrt(best.sse/best.n);best.pct=(Math.exp(best.rmse)-1)*100;best.k=model==='cre'?4:model==='iov'?3:2;return best}
+function predictions(fit){const out=[];for(const r of toyWide){const f=fit.factors[r.id+'-'+r.occ]||1;for(const [t,o] of [[24,r.c24],[36,r.c36],[42,r.c42]]){const pred=concentration(r.dose,clFor(r,fit,f),vFor(r,fit),t);out.push({id:r.id,occ:r.occ,t,obs:o,pred,res:Math.log(o)-Math.log(pred)})}}return out}
+function svgScatter(points){const W=760,H=365,m={l:64,r:18,t:20,b:55};const vals=points.flatMap(p=>[p.obs,p.pred]).filter(x=>x>0),lo=Math.log10(Math.min(...vals)*.75),hi=Math.log10(Math.max(...vals)*1.25),s=x=>m.l+(Math.log10(x)-lo)/(hi-lo)*(W-m.l-m.r),sy=y=>m.t+(hi-Math.log10(y))/(hi-lo)*(H-m.t-m.b);let g=`<svg viewBox="0 0 ${W} ${H}"><rect x="${m.l}" y="${m.t}" width="${W-m.l-m.r}" height="${H-m.t-m.b}" rx="9" fill="#fbfdfe" stroke="#dbe7ec"/>`;
+ for(let i=0;i<=5;i++){const z=lo+i*(hi-lo)/5,val=Math.pow(10,z),xx=s(val),yy=sy(val);g+=`<line x1="${xx}" y1="${m.t}" x2="${xx}" y2="${H-m.b}" stroke="#edf2f4"/><line x1="${m.l}" y1="${yy}" x2="${W-m.r}" y2="${yy}" stroke="#edf2f4"/><text x="${xx}" y="${H-m.b+19}" text-anchor="middle" font-size="11" fill="#5b7280">${val>=10?fmt(val,0):fmt(val,1)}</text><text x="${m.l-8}" y="${yy+4}" text-anchor="end" font-size="11" fill="#5b7280">${val>=10?fmt(val,0):fmt(val,1)}</text>`}g+=`<line x1="${s(Math.pow(10,lo))}" y1="${sy(Math.pow(10,lo))}" x2="${s(Math.pow(10,hi))}" y2="${sy(Math.pow(10,hi))}" stroke="#f2a93b" stroke-width="2" stroke-dasharray="6 5"/>`;points.forEach(p=>g+=`<circle cx="${s(p.pred)}" cy="${sy(p.obs)}" r="5" fill="#1f6fa8" fill-opacity=".72"><title>${p.id} K${p.occ} ${p.t}s</title></circle>`);g+=`<text x="${(m.l+W-m.r)/2}" y="${H-9}" text-anchor="middle" font-size="12" fill="#45616f">Tahmin edilen MTX</text><text transform="translate(16 ${(m.t+H-m.b)/2}) rotate(-90)" text-anchor="middle" font-size="12" fill="#45616f">Gözlenen MTX</text></svg>`;return g}
+function svgResidual(points){const W=760,H=365,m={l:64,r:18,t:20,b:55},maxR=Math.max(.4,...points.map(p=>Math.abs(p.res)))*1.15,sx=x=>m.l+(x-24)/18*(W-m.l-m.r),sy=y=>m.t+(maxR-y)/(2*maxR)*(H-m.t-m.b);let g=`<svg viewBox="0 0 ${W} ${H}"><rect x="${m.l}" y="${m.t}" width="${W-m.l-m.r}" height="${H-m.t-m.b}" rx="9" fill="#fbfdfe" stroke="#dbe7ec"/>`;
+ [-maxR,-maxR/2,0,maxR/2,maxR].forEach(y=>{const yy=sy(y);g+=`<line x1="${m.l}" y1="${yy}" x2="${W-m.r}" y2="${yy}" stroke="${y===0?'#f2a93b':'#e5eef2'}" ${y===0?'stroke-width="2"':''}/><text x="${m.l-8}" y="${yy+4}" text-anchor="end" font-size="11" fill="#5b7280">${fmt(y,2)}</text>`});[24,30,36,42].forEach(x=>g+=`<text x="${sx(x)}" y="${H-m.b+20}" text-anchor="middle" font-size="11" fill="#5b7280">${x}</text>`);points.forEach(p=>g+=`<circle cx="${sx(p.t)}" cy="${sy(p.res)}" r="5" fill="#15847b" fill-opacity=".75"><title>${p.id} K${p.occ}: ${fmt(p.res,2)}</title></circle>`);g+=`<text x="${(m.l+W-m.r)/2}" y="${H-9}" text-anchor="middle" font-size="12" fill="#45616f">Saat</text><text transform="translate(16 ${(m.t+H-m.b)/2}) rotate(-90)" text-anchor="middle" font-size="12" fill="#45616f">Log artık</text></svg>`;return g}
+function renderFit(){if(!lastFit)return;const f=lastFit,theta=f.model==='cre'?`<div class="metric"><div class="value">${fmt(f.theta,2)}</div><div class="label">Kreatinin üssü</div></div>`:'';metricGrid.innerHTML=`<div class="metric"><div class="value">${fmt(f.cl,2)}</div><div class="label">Tipik CL · L/saat</div></div><div class="metric"><div class="value">${fmt(f.v,1)}</div><div class="label">Tipik V · litre</div></div><div class="metric"><div class="value">${fmt(f.rmse,3)}</div><div class="label">Log-RMSE · düşük daha iyi</div></div>${theta||`<div class="metric"><div class="value">${fmt(f.pct,1)}%</div><div class="label">Yaklaşık tipik sapma</div></div>`}`;
+ const extra=f.model==='cre'?` Kreatinin katsayısı ${fmt(f.theta,2)} bulundu; negatif değer, kreatinin yükseldikçe CL’nin azalma eğiliminde olduğunu anlatır.`:f.model==='iov'?` Kür düzeyinde CL çarpanları ${fmt(Math.min(...Object.values(f.factors)),2)} ile ${fmt(Math.max(...Object.values(f.factors)),2)} arasında seçildi.`:'';
+ modelInterpretation.innerHTML=`<b>${modelName(f.model)}</b> eğitim verisi için en iyi ızgara noktasını buldu. Tipik CL yaklaşık <b>${fmt(f.cl,2)} L/saat</b>, tipik V yaklaşık <b>${fmt(f.v,1)} L</b>. Gözlem–tahmin arasındaki tipik log sapma ${fmt(f.rmse,3)} düzeyindedir.${extra}`;
+ modelResults.style.display='block';const pts=predictions(f);predScatter.innerHTML=svgScatter(pts);residualChart.innerHTML=svgResidual(pts);renderProfile();renderComparison();
+}
+function renderProfile(){const key=profileSelect.value,r=toyWide.find(x=>x.id+'-'+x.occ===key);if(!r){return}let fit=lastFit||{model:'wt',cl:6,v:24,theta:0,factors:{}};const ff=fit.factors[key]||1,vals=[];for(let t=0;t<=42;t+=.5)vals.push({x:t,y:Math.max(.03,concentration(r.dose,clFor(r,fit,ff),vFor(r,fit),t))});const obs=[{x:24,y:r.c24},{x:36,y:r.c36},{x:42,y:r.c42}];profileChart.innerHTML=svgLineChart([{name:'Model',values:vals,color:'#1f6fa8'},{name:'Gözlem',values:obs,color:'#f2a93b',line:false,points:true}],{logY:true,xMax:42,yLabel:'MTX (µmol/L)',xLabel:'Saat'})}
+profileSelect.onchange=renderProfile;
+function renderComparison(){const body=document.querySelector('#comparisonTable tbody');body.innerHTML=modelRuns.map(x=>`<tr><td>${modelName(x.model)}</td><td>${fmt(x.rmse,3)}</td><td>${fmt(x.pct,1)}%</td><td>${x.k}</td></tr>`).join('')}
+function animateRun(step,fit){const steps=[...document.querySelectorAll('.run-step')];steps.forEach((s,i)=>{s.classList.toggle('done',i<step);s.classList.toggle('current',i===step)});progressBar.style.width=(step/5*100)+'%';if(step<5){runStatus.textContent=['Başlangıç değerleri hazırlanıyor…','Her gözlem için tahmin üretiliyor…','Gözlem–tahmin farkları hesaplanıyor…','Daha iyi CL ve V değerleri deneniyor…','En düşük hata puanı seçiliyor…'][step];setTimeout(()=>animateRun(step+1,fit),260)}else{steps.forEach(s=>{s.classList.add('done');s.classList.remove('current')});progressBar.style.width='100%';runStatus.textContent='Model tamamlandı. Aşağıdaki sonuçlar ve grafikler güncellendi.';lastFit=fit;modelRuns=modelRuns.filter(x=>x.model!==fit.model);modelRuns.push(fit);renderFit();runModelBtn.disabled=false;runModelBtn.textContent='↻ Yeniden çalıştır'}}
+runModelBtn.onclick=()=>{runModelBtn.disabled=true;runModelBtn.textContent='Hesaplanıyor…';runStatus.textContent='Parametre ızgarası taranıyor…';setTimeout(()=>{const model=document.querySelector('input[name=modelChoice]:checked').value,fit=fitModel(model);animateRun(0,fit)},30)};
+quiz.addEventListener('click',e=>{if(!e.target.classList.contains('quiz-btn'))return;const q=e.target.closest('.quiz-question'),correct=q.dataset.answer,choice=e.target.dataset.choice;q.querySelectorAll('.quiz-btn').forEach(b=>{b.classList.remove('correct','wrong');if(b.dataset.choice===correct)b.classList.add('correct')});if(choice!==correct)e.target.classList.add('wrong');q.querySelector('.feedback').textContent=choice===correct?'Doğru! Ana fikir tam olarak bu.':'Bu seçenek değil. Yeşil işaretlenen cevabın neden doğru olduğunu bölümde tekrar görebilirsiniz.'});
+renderData();updatePhysics();renderProfile();predScatter.innerHTML='<div class="card soft" style="box-shadow:none">Önce 5. bölümde bir model çalıştırın.</div>';residualChart.innerHTML='<div class="card soft" style="box-shadow:none">Önce 5. bölümde bir model çalıştırın.</div>';
+</script>
+</body>
+</html>
